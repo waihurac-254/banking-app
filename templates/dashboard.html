@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: auto; padding: 20px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .balance { font-size: 2em; color: #28a745; font-weight: bold; }
+        input { padding: 10px; }
+        .btn-dep { background: #007bff; color: white; border: none; padding: 10px 15px; cursor: pointer; }
+        .btn-wit { background: #dc3545; color: white; border: none; padding: 10px 15px; cursor: pointer; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #eee; margin: 5px 0; padding: 10px; border-left: 5px solid #007bff; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome, {{ name }}!</h1>
+        <p>Current Balance:</p>
+        <div class="balance">${{ balance }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Make a Transaction</h3>
+        <form action="/action" method="POST">
+            <input type="number" name="amount" placeholder="Amount" required min="1" step="0.01">
+            <button class="btn-dep" type="submit" name="action" value="deposit">Deposit</button>
+            <button class="btn-wit" type="submit" name="action" value="withdraw">Withdraw</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Transaction History</h3>
+        <ul>
+            {% for log in history %}
+                <li>{{ log }}</li>
+            {% else %}
+                <li>No transactions yet.</li>
+            {% endfor %}
+        </ul>
+        <br>
+        <a href="/">Log Out</a>
+    </div>
+</body>
+</html>
